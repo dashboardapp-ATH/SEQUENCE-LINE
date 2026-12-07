@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Frame Truck</title>
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0a0f1c;--c:#121a2b;--c2:#182238;--t:#eef3fb;--m:#8b9bb4;--b:#243049;--g:#22c55e;--y:#f5b301;--r:#ef4444;--p:#3b82f6;--f:var(--f);--s:rgba(255,255,255,.07);--tk:#bfdbfe;--dis:#334155;--glow:#17305c;--ovb:var(--ovb);--sh:rgba(0,0,0,.35)}
+:root[data-theme=light]{color-scheme:light;--bg:#eef2f8;--c:#fff;--c2:#f6f9fe;--t:#121c2b;--m:#5b6a7e;--b:#d3dbe8;--f:#f1f5fb;--s:rgba(0,0,0,.05);--tk:#1d4ed8;--dis:#cbd5e1;--glow:#cfe0ff;--ovb:rgba(20,30,50,.5);--sh:rgba(30,50,90,.15)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,"Noto Sans Thai",sans-serif;color:var(--t);min-height:100vh;padding:14px;max-width:480px;margin:auto;background:radial-gradient(900px 420px at 50% -120px,var(--glow) 0,transparent 70%),var(--bg) fixed}
+.card{background:linear-gradient(180deg,var(--c2),var(--c));border:1px solid var(--b);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 8px 24px var(--sh)}
+input{font:inherit;width:100%;padding:15px;border-radius:14px;border:1px solid var(--b);background:var(--f);color:var(--t);margin-top:10px}
+button{font:inherit;width:100%;padding:16px;border-radius:16px;border:0;background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;font-weight:700;font-size:1.15rem;margin-top:12px;box-shadow:0 6px 16px rgba(37,99,235,.35);cursor:pointer}
+button:active{transform:scale(.98)}
+button.out{background:linear-gradient(135deg,#f59e0b,#ea580c);box-shadow:0 6px 16px rgba(234,88,12,.35)}
+button.s{width:auto;padding:8px 16px;font-size:.9rem;margin:0;background:var(--s);box-shadow:none;border:1px solid var(--b);color:var(--t);border-radius:99px}
+button.e{background:var(--f);color:var(--t);border:1px solid var(--b);font-size:.95rem;font-weight:600;padding:9px;margin:0;box-shadow:none;border-radius:12px}button.e.miss{border-color:var(--y);color:var(--y)}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin:2px 2px 16px}
+.lb{color:var(--m);font-size:.8rem;letter-spacing:.3px}.ptn{font-size:2.3rem;font-weight:900;line-height:1.1;margin-top:2px;display:flex;align-items:center;gap:10px}
+.ptn:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--g);box-shadow:0 0 0 5px rgba(34,197,94,.2)}
+.rt{display:flex;flex-direction:column;align-items:flex-end;gap:8px}.cp2{background:var(--s);border:1px solid var(--b);border-radius:99px;padding:5px 12px;font-size:.85rem;color:var(--m)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.m{color:var(--m);font-size:.9rem}
+.rw{display:flex;align-items:center;justify-content:space-between;gap:10px}.tn{font-size:2rem;font-weight:800}
+.tk{font-size:3.4rem;font-weight:900;line-height:1;color:var(--tk);background:rgba(59,130,246,.2);border:1px solid rgba(59,130,246,.45);border-radius:18px;padding:8px 18px}
+.tkb{width:auto;margin:0;cursor:pointer;box-shadow:0 0 0 2px var(--p) inset;font-size:3.4rem;font-weight:900;padding:8px 18px;background:rgba(59,130,246,.2)}
+.pt{text-align:right;color:var(--m);font-size:.95rem;margin:6px 2px 0}.pln{font-size:1rem;color:var(--m);margin:8px 0 2px}.pln b{color:var(--t);font-size:1.15rem}
+.hb{background:none;box-shadow:none;color:var(--t);text-align:left;padding:2px 0;margin:0;font-size:1rem;display:flex;justify-content:space-between;border-radius:0}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;color:#fff;font-size:.85rem;margin-left:6px}.G{background:var(--g)}.Y{background:var(--y);color:#222}.R{background:var(--r)}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}td,th{padding:7px 4px;border-bottom:1px solid var(--b);text-align:left}th{color:var(--m);font-weight:600}
+.dis{background:var(--dis)!important;color:var(--t);box-shadow:none!important;opacity:.7;font-size:1rem}.hist{max-height:300px;overflow-y:auto}
+.chip{width:auto;padding:9px 15px;margin:3px;background:var(--f);color:var(--t);border:1px solid var(--b);font-size:.95rem;font-weight:600;box-shadow:none;border-radius:12px}
+.ib{width:auto;padding:5px 11px;margin:0 0 0 5px;background:var(--f);color:var(--t);border:1px solid var(--b);font-size:.9rem;box-shadow:none;border-radius:10px}
+.qr{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--b)}.fb{display:flex;gap:10px;margin-top:14px}.fb button{margin:0}.fb .g{background:var(--f);border:1px solid var(--b);box-shadow:none}
+.ov{position:fixed;inset:0;background:var(--ovb);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:9}.ov[hidden]{display:none}
+.bx{background:var(--c);border:1px solid var(--b);border-radius:24px;padding:28px 32px;text-align:center;min-width:260px;color:var(--p)}
+.ms{font-size:1.25rem;font-weight:700;color:var(--t);margin-top:10px}
+.ov.busy #ck{display:none}.ov.ok #sp{display:none}.ov.err #sp,.ov.err #ck{display:none}.ov.ok .bx{color:var(--g)}.ov.err .bx{color:var(--r)}
+.h1,.h2{transform-origin:32px 32px;animation:sp 1s linear infinite}.h2{animation-duration:6s}@keyframes sp{to{transform:rotate(360deg)}}
+.cc{stroke-dasharray:176;stroke-dashoffset:176;animation:dr .5s forwards}.cp{stroke-dasharray:50;stroke-dashoffset:50;animation:dr .4s .4s forwards}@keyframes dr{to{stroke-dashoffset:0}}
+.ov.ok .bx{animation:pop .35s}@keyframes pop{from{transform:scale(.8)}to{transform:scale(1)}}
+.seg{display:inline-flex;border:1px solid var(--b);border-radius:99px;overflow:hidden}.seg button{width:auto;margin:0;padding:7px 12px;font-size:.85rem;border-radius:0;background:transparent;box-shadow:none;color:var(--m);font-weight:600}.seg button.on{background:var(--p);color:#fff}
+.ctl{display:flex;gap:8px;align-items:center}.hd{flex-wrap:wrap}
+.pr{display:flex;gap:8px;margin:-4px 0 14px}.pc{flex:1;text-align:center;padding:10px 6px;border-radius:14px;border:1px solid var(--b);color:var(--m);font-size:.9rem;font-weight:600;background:var(--s)}.pc.me{color:var(--t);border-color:var(--p);background:rgba(59,130,246,.15)}
+</style></head><body><div id=a></div>
+<div class=ov id=ov hidden><div class=bx>
+<svg id=sp viewBox="0 0 64 64" width=92 height=92 fill=none stroke=currentColor stroke-width=4 stroke-linecap=round><circle cx=32 cy=32 r=28 opacity=.3 /><line class=h1 x1=32 y1=32 x2=32 y2=13 /><line class=h2 x1=32 y1=32 x2=44 y2=32 /></svg>
+<svg id=ck viewBox="0 0 64 64" width=92 height=92 fill=none stroke=currentColor stroke-width=5 stroke-linecap=round stroke-linejoin=round><circle class=cc cx=32 cy=32 r=28 /><path class=cp d="M19 33 l9 9 l18 -20" /></svg>
+<div class=ms id=ms></div><div class=m id=tm></div></div></div>
+<div class=ov id=qm hidden><div class=bx style="color:var(--t);width:94%;max-width:400px;text-align:left;max-height:92vh;overflow:auto"><div class=ms id=qt></div><div class=m id=qf></div><div id=ql></div><div class=m id=qvl style="margin-top:12px"></div><div id=qa></div><button class=chip id=qcl onclick="QO=[];qd()"></button><div class=fb><button class=g id=qcn onclick="$('qm').hidden=true"></button><button id=qsv onclick=qsave()></button></div></div></div>
+<div class=ov id=ed hidden><div class=bx style="color:var(--t);width:92%;max-width:360px"><div class=ms id=et></div><input type=time id=ti><button id=es onclick=esave()></button><button class=s style="margin-top:10px" onclick="$('ed').hidden=true" id=ec></button></div></div>
+<script>
+const API='https://script.google.com/macros/s/AKfycbxihmDPP4eruyeCz0qAYxQezncYfBPbU5p75sIlbXuy4ExWZCUCAk80zwvT4BXWmEhW/exec',LIFF_ID='PASTE_LIFF_ID_HERE';
+const L={th:{t:'ระบบกดเข้า-ออก รถส่งเฟรม',u:'ชื่อผู้ใช้',p:'รหัส PIN',li:'เข้าสู่ระบบ',bad:'ข้อมูลไม่ถูกต้อง',trip:'รอบที่',truck:'รถคันที่',plan:'แผน',inn:'รถเข้า (IN)',out:'รถออก (OUT)',done:'เสร็จทุกรอบแล้ว',next:'รอบถัดไป',lo:'ออกจากระบบ',dup:'รอบนี้บันทึกแล้ว',cur:'รถอยู่ที่จุด',sv:'กำลังบันทึกเวลา...',bn:'ครั้งแรก: ใส่ชื่อผู้ใช้และ PIN เพื่อผูกกับบัญชี LINE นี้ (ทำครั้งเดียว)',lm:'สว่าง',dm:'มืด',pt:'จุด',s1:'กะเช้า',s2:'กะดึก',wt:'รอ S5 กดเวลาออกของรอบนี้ก่อน',qt:'จัดคิวรถ',qh:'แตะที่รถเพื่อจัดคิว',qf:'มีผลตั้งแต่รอบที่',qvl:'รถว่าง (กดเพื่อเพิ่ม)',qc:'ล้างลำดับ',qok:'บันทึกคิวรถเรียบร้อย',ok:'บันทึกเวลาเรียบร้อย',er:'บันทึกไม่สำเร็จ ลองใหม่',hi:'ประวัติ / แก้ไขเวลา',add:'ใส่เวลา',et:'แก้ไขเวลา',sa:'บันทึก',ca:'ยกเลิก',ci:'เข้า',co:'ออก'},
+en:{t:'Frame Truck IN/OUT',u:'User',p:'PIN',li:'Login',bad:'Invalid login',trip:'Trip',truck:'Truck',plan:'Plan',inn:'Truck IN',out:'Truck OUT',done:'All trips done',next:'Next trips',lo:'Logout',dup:'Already logged',cur:'Truck at point',sv:'Saving time...',bn:'First time: enter user and PIN to link this LINE account (one time only)',lm:'Light',dm:'Dark',pt:'Point',s1:'Day shift',s2:'Night shift',wt:'Wait for S5 OUT of this trip first',qt:'Truck queue',qh:'Tap truck to edit queue',qf:'Applies from trip',qvl:'Available (tap to add)',qc:'Clear order',qok:'Truck queue saved',ok:'Time recorded',er:'Save failed, retry',hi:'History / edit time',add:'Add time',et:'Edit time',sa:'Save',ca:'Cancel',ci:'IN',co:'OUT'}};
+const th_=()=>document.documentElement.dataset.theme,sth=v=>{document.documentElement.dataset.theme=v;ls('thm',v);draw()};
+const ctl=()=>`<div class=ctl><span class=seg><button class="${th_()=='light'?'on':''}" onclick="sth('light')">☀ ${t('lm')}</button><button class="${th_()=='dark'?'on':''}" onclick="sth('dark')">☾ ${t('dm')}</button></span><button class=s onclick=tg()>${lg=='th'?'EN':'TH'}</button></div>`;
+const $=id=>document.getElementById(id),sl=ms=>new Promise(r=>setTimeout(r,ms));
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
+document.documentElement.dataset.theme=ls('thm')||'dark';
+let lg=ls('lg')||'th',U=null,S=null,X=null,ED=null,HO=false,QO=[],QF=1,BIND=false;
+const t=k=>L[lg][k],f=m=>{m=Math.round(m);return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const api=o=>fetch(API+'?'+new URLSearchParams(o)).then(r=>r.text()).then(s=>{try{return JSON.parse(s)}catch(e){throw new Error(s.slice(0,60))}});
+const plate=i=>(S.cfg.fleet.find(x=>x.id==i)||{}).plate||'';
+const st=d=>d<=S.cfg.warn?'G':d<=S.cfg.late?'Y':'R';
+const GP=(p,tr,ev)=>S.logs.find(l=>l.point==p&&l.trip==tr&&l.event==ev),G=(tr,ev)=>GP(U.point,tr,ev),blk=(tr,ev)=>U.point=='OBS'&&ev=='IN'&&!G(tr,'IN')&&!GP('S5',tr,'OUT');
+function tg(){lg=lg=='th'?'en':'th';ls('lg',lg);draw()}
+async function load(){try{X=await api({action:'ctx'});S=await api({action:'state',date:X.date,shift:X.shift});draw()}catch(e){}}
+function show(mode,msg,tm){const o=$('ov');o.hidden=false;o.className='ov '+mode;$('ms').textContent=msg;$('tm').textContent=tm||''}
+function draw(){
+ const a=$('a');let h=`<div class=top><b>${t('t')}</b>${ctl()}</div>`;
+ if(!U&&!BIND){a.innerHTML=h+'…';return}
+ if(!U){a.innerHTML=h+`<div class=card><div class=m style="margin-bottom:6px">${t('bn')}</div><input id=u placeholder="${t('u')}" autocapitalize=off><input id=p type=password inputmode=numeric placeholder="${t('p')}"><button onclick=login()>${t('li')}</button><div id=e class=m></div></div>`;return}
+ if(!S){a.innerHTML=h+'…';return}
+ const cS=(S.plan.find(r=>!GP('S5',r.trip,'OUT'))||{}).trip,cO=(S.plan.find(r=>!GP('OBS',r.trip,'OUT'))||{}).trip;
+ const pt=U.point,pl=r=>pt=='OBS'?r.obs:r.s5,rest=S.plan.filter(r=>!G(r.trip,'OUT'));
+ h=`<div class=hd><div><div class=lb>${t('t')}</div><div class=ptn>${t('pt')} ${pt}</div></div><div class=rt>${ctl()}<span class=cp2>${X.date} · ${X.shift=='D'?'☀ '+t('s1'):'☾ '+t('s2')}</span></div></div><div class=pr><span class="pc ${pt=='S5'?'me':''}">S5 · ${t('trip')} ${cS==null?'✓':cS}</span><span class="pc ${pt=='OBS'?'me':''}">OBS · ${t('trip')} ${cO==null?'✓':cO}</span></div>`;
+ const cur=rest[0];
+ if(!cur)h+=`<div class=card>${t('done')}</div>`;
+ else{const inn=G(cur.trip,'IN'),d=Math.round((inn?inn.tMin:S.now)-pl(cur));
+  h+=`<div class=card><div class=rw><span class=tn>${t('trip')} ${cur.trip}</span>${pt=='S5'?`<button class="tk tkb" onclick=qopen()>${cur.truck}</button>`:`<span class=tk>${cur.truck}</span>`}</div><div class=pt>${plate(cur.truck)}${pt=='S5'?' · '+t('qh'):''}</div>
+  <div class=pln>${t('plan')} <b>${f(pl(cur))}</b> <span class="pill ${st(d)}">${d>0?'+':''}${d} min</span></div>
+  ${!inn&&blk(cur.trip,'IN')?`<button class="dis" onclick="show('err',t('wt'));setTimeout(()=>$('ov').hidden=true,1800)">${t('wt')}</button>`:`<button class="${inn?'out':''}" onclick="rec(${cur.trip},'${inn?'OUT':'IN'}')">${inn?t('out'):t('inn')}</button>`}</div>`;
+  h+=`<div class=card><b>${t('next')}</b><table>`+rest.slice(1,5).map(r=>`<tr><td>#${r.trip}</td><td>${r.truck} ${plate(r.truck)}</td><td>${f(pl(r))}</td></tr>`).join('')+'</table></div>'}
+ const hs=S.plan.filter(r=>!cur||r.trip<=cur.trip).reverse(),
+ cell=(r,ev)=>{const g=G(r.trip,ev);return `<button class="e ${g?'':'miss'}" onclick="ed(${r.trip},'${ev}')">${g?f(g.tMin)+(g.ed?' ✎':''):'＋ '+t('add')}</button>`};
+ h+=`<div class=card><button class=hb onclick="HO=!HO;draw()"><b>${t('hi')}</b><span>${HO?'▾':'▸'}</span></button>`+(HO?`<div class=hist><table><tr><th></th><th>${t('ci')}</th><th>${t('co')}</th></tr>`+hs.map(r=>`<tr><td>#${r.trip}<br><span class=m>${r.truck}</span></td><td>${cell(r,'IN')}</td><td>${cell(r,'OUT')}</td></tr>`).join('')+'</table></div>':'')+'</div>';
+ a.innerHTML=h+`<button class=s onclick="U=null;BIND=true;draw()">${t('lo')}</button>`}
+function qopen(){const cur=S.plan.find(r=>!G(r.trip,'OUT'));if(!cur)return;QF=G(cur.trip,'IN')?cur.trip+1:cur.trip;
+ const up=S.plan.filter(r=>r.trip>=QF);if(!up.length)return;QO=[...new Set(up.slice(0,S.cfg.trucks).map(r=>r.truck))];$('qm').hidden=false;qd()}
+function qd(){$('qt').textContent=t('qt');$('qf').textContent=t('qf')+' '+QF;$('qvl').textContent=t('qvl');$('qcl').textContent=t('qc');$('qcn').textContent=t('ca');$('qsv').textContent=t('sa');
+ $('ql').innerHTML=QO.map((id,n)=>`<div class=qr><span><b>${n+1}. ${id}</b> <span class=m>${plate(id)}</span></span><span><button class=ib onclick="qmv(${n},-1)">↑</button><button class=ib onclick="qmv(${n},1)">↓</button><button class=ib onclick="QO.splice(${n},1);qd()">✕</button></span></div>`).join('');
+ $('qa').innerHTML=S.cfg.fleet.filter(x=>x.active&&!QO.includes(x.id)).map(x=>`<button class=chip onclick="QO.push('${x.id}');qd()">${x.id}</button>`).join('')}
+function qmv(n,d){const m=n+d;if(m<0||m>=QO.length)return;[QO[n],QO[m]]=[QO[m],QO[n]];qd()}
+async function qsave(){if(!QO.length)return;$('qm').hidden=true;show('busy',t('sv'));
+ try{const [r]=await Promise.all([api({action:'queue',user:U.user,pin:U.pin,date:X.date,shift:X.shift,from:QF,order:QO.join(',')}),sl(900)]);
+  if(r.ok)show('ok',t('qok'),QO.join(' → '));else show('err',t('er'))}catch(x){show('err',t('er'))}
+ await sl(1900);$('ov').hidden=true;load()}
+function afterLogin(r){if(r.ok&&r.point!='ADMIN'){U={name:r.name,point:r.point,user:r.user,pin:r.tok};BIND=false;draw();load()}else{BIND=true;draw();const m=$('e');if(m&&r.err!='bind')m.textContent=(r.err=='login'||r.point=='ADMIN')?t('bad'):(r.err||'')}}
+async function login(){try{afterLogin(await api({action:'liff',idToken:liff.getIDToken(),user:u.value,pin:p.value}))}catch(x){e.textContent=x.message}}
+async function boot(){try{await liff.init({liffId:LIFF_ID});if(!liff.isLoggedIn()){liff.login();return}afterLogin(await api({action:'liff',idToken:liff.getIDToken()}))}catch(x){$('a').innerHTML='<div class=card>'+x.message+'</div>'}}
+async function rec(trip,ev){show('busy',t('sv'));
+ try{const [r]=await Promise.all([api({action:'log',user:U.user,pin:U.pin,point:U.point,date:X.date,shift:X.shift,trip,event:ev}),sl(900)]);
+  if(r.ok)show('ok',t('ok'),(ev=='IN'?t('ci'):t('co'))+' '+f(r.tMin));else show('err',r.err=='dup'?t('dup'):r.err=='wait'?t('wt'):t('er'));
+ }catch(x){show('err',t('er'))}
+ await sl(1900);$('ov').hidden=true;load()}
+function ed(trip,ev){if(blk(trip,ev)){show('err',t('wt'));setTimeout(()=>$('ov').hidden=true,1800);return}ED={trip,ev};const g=G(trip,ev);$('et').textContent=`${t('et')} · #${trip} ${ev=='IN'?t('ci'):t('co')}`;ti.value=f(g?g.tMin:S.now);es.textContent=t('sa');ec.textContent=t('ca');$('ed').hidden=false}
+async function esave(){$('ed').hidden=true;show('busy',t('sv'));
+ try{const [r]=await Promise.all([api({action:'edit',user:U.user,pin:U.pin,point:U.point,date:X.date,shift:X.shift,trip:ED.trip,event:ED.ev,time:ti.value}),sl(900)]);
+  if(r.ok)show('ok',t('ok'),f(r.tMin));else show('err',r.err=='wait'?t('wt'):t('er'))}catch(x){show('err',t('er'))}
+ await sl(1900);$('ov').hidden=true;load()}
+boot();setInterval(()=>{if(U&&$('ov').hidden&&$('ed').hidden&&$('qm').hidden)load()},10000);
+</script></body></html>
